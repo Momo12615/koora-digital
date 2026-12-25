@@ -23,6 +23,8 @@ Variables attendues dans `.env` : `DATABASE_URL`, `DATABASE_URL_DIRECT`, `BACKBL
 `/admin` permet de modifier les contenus, les coordonnées et de suivre les demandes. Chaque enregistrement
 met à jour les pages du site. Pour ajouter un champ : `src/admin/schema.ts` et `src/data/types.ts`.
 
+Depuis le site, on l'ouvre avec Alt + K, ou par un appui prolongé sur le logo au téléphone.
+
 Les textes de la page Présentation sont dans la table `site_pages` ; ses valeurs et l'équipe sont des contenus.
 
 Chaque formation a une page d'inscription à partager, `/inscription/<slug>`. Le lien et la liste des inscrits

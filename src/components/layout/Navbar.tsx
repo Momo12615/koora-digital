@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { gsap } from '@/animations/gsap';
 import { Button } from '@/components/ui/Button';
+import { useAdminShortcut } from './useAdminShortcut';
 
 const NAV_LINKS = [
   { name: 'Accueil', path: '/' },
@@ -20,6 +21,7 @@ const NAV_LINKS = [
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const adminShortcut = useAdminShortcut();
   const progress = useRef<HTMLDivElement>(null);
 
   // Progression de lecture
@@ -38,7 +40,7 @@ export const Navbar = () => {
   return (
     <nav aria-label="Navigation principale" className="fixed top-0 left-0 w-full z-50 bg-petrol text-white shadow-md">
       <div className="container-koora h-16 flex items-center justify-between">
-        <Link href="/" className="shrink-0">
+        <Link href="/" {...adminShortcut} draggable={false} className="shrink-0 select-none [-webkit-touch-callout:none]">
           <Image
             priority
             src="/koora_logo_horizontal.png"
