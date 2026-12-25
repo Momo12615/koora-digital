@@ -6,7 +6,11 @@ export const withCountry = (phone: string) => {
   return /^6\d{8}$/.test(local) ? `224${local}` : local;
 };
 
+export const servicePath = (slug: string) => `/services/${slug}`;
 export const registrationPath = (slug: string) => `/inscription/${slug}`;
+
+/** « https://linkedin.com » seul ne mène à aucun profil. */
+export const isProfile = (url: string) => URL.canParse(url) && new URL(url).pathname.length > 1;
 
 export const telLink = (phone: string) => `tel:+${digits(phone)}`;
 export const whatsappLink = (phone: string, text = '') => (

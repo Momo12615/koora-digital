@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
+import { isProfile } from '@/data/links';
 import { initials } from '@/data/people';
 import { Badge } from './ContentCard';
 
@@ -22,9 +23,6 @@ interface MemberCardProps {
   first: boolean;
   children: ReactNode;
 }
-
-/** « https://linkedin.com » seul ne mène à aucun profil. */
-const isProfile = (url: string) => URL.canParse(url) && new URL(url).pathname.length > 1;
 
 export const MemberCard = ({ id, title, detail, image, published, member, first, children }: MemberCardProps) => {
   const { bio, linkedin, facebook } = member;

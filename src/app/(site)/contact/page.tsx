@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/data/seo';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -9,10 +9,11 @@ import { getSettings } from '@/server/content';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { Block } from '@/animations/Block';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contactez Koora Digital à Conakry par téléphone, WhatsApp, email ou formulaire.',
-};
+export const metadata = pageMetadata({
+  title: 'Contacter l’agence à Conakry',
+  description: 'Contactez Koora Digital à Conakry, Guinée, par téléphone, WhatsApp, email ou formulaire.',
+  path: '/contact',
+});
 
 export default async function Contact() {
   const settings = await getSettings();

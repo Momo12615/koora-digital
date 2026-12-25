@@ -3,33 +3,32 @@ import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AgencyData } from '@/components/seo/AgencyData';
+import { pageMetadata, SITE_NAME, SITE_URL } from '@/data/seo';
 import { PageTransition } from '@/animations/PageTransition';
 import { fontClasses } from '../fonts';
 import '../globals.css';
 import '../../animations.css';
 
-const description = 'Koora Digital — Agence de communication digitale africaine. Branding, développement web & mobile, marketing digital, community management, production audiovisuelle et formations.';
+const home = pageMetadata({
+  title: 'Koora Digital | Agence de marketing digital à Conakry, Guinée',
+  description: 'Agence de communication et marketing digital à Conakry, en Guinée : branding, sites web, applications, réseaux sociaux, vidéo et formations.',
+  path: '/',
+});
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Koora Digital — Agence de Communication Digitale',
-    template: '%s | Koora Digital',
-  },
-  description,
-  keywords: ['agence digitale', 'branding', 'développement web', 'marketing digital', 'Afrique', 'formation digitale'],
-  authors: [{ name: 'Koora Digital' }],
-  openGraph: {
-    title: 'Koora Digital — Agence de Communication Digitale',
-    description: 'Votre partenaire stratégique pour la transformation numérique en Afrique.',
-    type: 'website',
-    locale: 'fr_FR',
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: String(home.title), template: `%s | ${SITE_NAME}` },
+  description: home.description,
+  authors: [{ name: SITE_NAME }],
+  openGraph: home.openGraph,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={fontClasses}>
       <body>
+        <AgencyData />
         <div className="min-h-screen flex flex-col overflow-x-clip">
           <Toaster position="top-right" richColors />
           <Navbar />

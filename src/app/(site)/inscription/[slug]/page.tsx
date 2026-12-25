@@ -4,10 +4,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CalendarDays, Check, Clock, GraduationCap, MapPin, Users, Wallet } from 'lucide-react';
 import { Block } from '@/animations/Block';
+import { AGENCY_ID } from '@/components/seo/AgencyData';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { RegistrationForm } from '@/components/forms/RegistrationForm';
 import { FormationCover } from '@/components/ui/FormationCover';
 import { Card } from '@/components/ui/Card';
 import { formatDay, isPast, seatsLabel } from '@/data/formations';
+import { registrationPath } from '@/data/links';
+import { pageMetadata, SITE_URL } from '@/data/seo';
 import { findFormation, getSettings } from '@/server/content';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,12 +24,12 @@ export const revalidate = 86400;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const formation = await findFormation((await params).slug);
   if (!formation) return { title: 'Page introuvable' };
-  const title = `Inscription : ${formation.title}`;
-  const description = `${formation.duration}, ${formation.price}. ${formation.description}`;
   return {
-    title,
-    description,
-    openGraph: { title, description, type: 'website', locale: 'fr_FR' },
+    ...pageMetadata({
+      title: `Formation : ${formation.title}`,
+      description: `${formation.duration}, ${formation.price}. ${formation.description}`,
+      path: registrationPath(formation.slug),
+    }),
     // Une formation cachée du catalogue reste réservée aux personnes qui ont le lien.
     robots: formation.published ? undefined : { index: false },
   };
@@ -47,6 +51,7 @@ export default async function RegistrationPage({ params }: Props) {
   return (
     // Page à partager, sans le menu ni le pied de page (voir globals.css).
     <div data-page-seule className="min-h-svh bg-petrol bg-grid text-white px-4 sm:px-6 py-8 lg:py-12">
+      <JsonLd data={{ '@type': 'Course', name: title, description, url: SITE_URL + registrationPath(slug), inLanguage: 'fr', provider: { '@id': AGENCY_ID } }} />
       <div className="max-w-5xl mx-auto">
         <Link href="/" className="inline-block mb-8 lg:mb-12">
           <Image src="/koora_logo_horizontal.png" alt="Koora Digital, accueil" width={449} height={132} priority className="h-12 w-auto" />

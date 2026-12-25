@@ -26,6 +26,7 @@ const MIN_PASSWORD = 10;
 /** Met à jour les pages du site et les écrans du back-office. */
 const refresh = () => {
   revalidatePath('/(site)', 'layout');
+  revalidatePath('/sitemap.xml');
   revalidatePath('/admin', 'layout');
 };
 

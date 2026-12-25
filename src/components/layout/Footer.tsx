@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Block } from '@/animations/Block';
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { telLink } from '@/data/links';
+import { servicePath, telLink } from '@/data/links';
 import { getSocials } from '@/data/socials';
 import { getEntries, getSettings } from '@/server/content';
 
@@ -77,8 +77,8 @@ export const Footer = async () => {
         <Block>
           <ColumnTitle>Services clés</ColumnTitle>
           <ul className="space-y-3">
-            {services.slice(0, 5).map(({ id, title }) => (
-              <li key={id}><Link href="/services" className={LINK}>{title}</Link></li>
+            {services.slice(0, 5).map(({ id, slug, title }) => (
+              <li key={id}><Link href={servicePath(slug)} className={LINK}>{title}</Link></li>
             ))}
           </ul>
         </Block>

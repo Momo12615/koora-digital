@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/data/seo';
 import { BookOpen, Award, BarChart2 } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -7,10 +7,11 @@ import { CTASection } from '@/components/sections/CTASection';
 import { getFormations } from '@/server/content';
 import { FormationsCatalog } from '@/components/sections/FormationsCatalog';
 
-export const metadata: Metadata = {
-  title: 'Formations',
-  description: 'Formations pratiques en marketing digital, création de contenu, développement web et branding, avec certificat et suivi.',
-};
+export const metadata = pageMetadata({
+  title: 'Formations en marketing digital à Conakry',
+  description: 'Formations pratiques en marketing digital, création de contenu, site web et branding à Conakry, Guinée, avec certificat et suivi.',
+  path: '/formations',
+});
 
 const perks = [
   {

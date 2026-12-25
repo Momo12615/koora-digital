@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, PenLine } from 'lucide-react';
@@ -12,10 +13,13 @@ import { FormationCover } from '@/components/ui/FormationCover';
 import { PortfolioCard } from '@/components/ui/PortfolioCard';
 import { Stars } from '@/components/ui/Stars';
 import { Block } from '@/animations/Block';
-import { registrationPath } from '@/data/links';
+import { registrationPath, servicePath } from '@/data/links';
 import { describeAuthor, REVIEW_PATH } from '@/data/reviews';
 import { getIcon } from '@/data/icons';
 import { getEntries, getFormations, getSettings } from '@/server/content';
+
+// Titre et description : ceux du site, dans layout.tsx.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const TextLink = ({ to, children, className = '' }: { to: string; children: ReactNode; className?: string }) => (
   <Link
@@ -72,12 +76,12 @@ export default async function Home() {
             </div>
           </div>
           <ul className="lg:col-span-8 border-t border-gray-medium">
-            {services.map(({ id, icon, title, shortDesc }) => {
+            {services.map(({ id, slug, icon, title, shortDesc }) => {
               const Icon = getIcon(icon);
               return (
               <Block as="li" key={id} effect="right" className="border-b border-gray-medium">
                 <Link
-                  href="/services"
+                  href={servicePath(slug)}
                   className="service-row group flex items-center gap-4 md:gap-6 py-6 text-petrol"
                 >
                   <span className="p-3 rounded-xl bg-orange/15 group-hover:bg-white transition-colors duration-300">

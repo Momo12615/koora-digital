@@ -1,16 +1,19 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/data/seo';
+import Link from 'next/link';
 import { CheckCircle2, ChevronRight, ExternalLink } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { CTASection } from '@/components/sections/CTASection';
 import { getIcon } from '@/data/icons';
+import { servicePath } from '@/data/links';
 import { getEntries } from '@/server/content';
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Branding, développement web et mobile, marketing digital, community management, publicité, production audiovisuelle et formation.',
-};
+export const metadata = pageMetadata({
+  title: 'Services de communication et marketing digital à Conakry',
+  description: 'Branding, site web, application mobile, réseaux sociaux, publicité et vidéo : les services de Koora Digital, agence digitale à Conakry, Guinée.',
+  path: '/services',
+});
 
 export default async function Services() {
   const services = await getEntries('services');
@@ -33,7 +36,9 @@ export default async function Services() {
                 {price}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-petrol mb-4">{title}</h2>
+            <h2 className="text-2xl font-bold text-petrol mb-4">
+              <Link href={servicePath(slug)} className="hover:underline decoration-orange decoration-2 underline-offset-4">{title}</Link>
+            </h2>
             <p className="mb-6">{fullDesc}</p>
 
             <div className="border-t border-gray-medium pt-4 flex-grow">
@@ -54,6 +59,9 @@ export default async function Services() {
                   Visiter le site <ExternalLink size={16} /><span className="sr-only"> de {title}</span>
                 </a>
               )}
+              <Link href={servicePath(slug)} className="inline-flex items-center min-h-8 font-poppins text-sm font-semibold text-petrol hover:underline decoration-orange decoration-2 underline-offset-4">
+                En savoir plus<span className="sr-only"> sur {title}</span>
+              </Link>
               <Button to={`/devis?service=${slug}`} size="sm">
                 Demander ce service <ChevronRight size={16} />
               </Button>

@@ -1,18 +1,14 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Block } from '@/animations/Block';
 import { ReviewForm } from '@/components/forms/ReviewForm';
 import { Card } from '@/components/ui/Card';
+import { pageMetadata } from '@/data/seo';
 
 const title = 'Donnez votre avis';
 const description = 'Vous avez travaillé avec Koora Digital ? Partagez votre expérience en une minute.';
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: 'website', locale: 'fr_FR' },
-};
+export const metadata = pageMetadata({ title, description, path: '/avis' });
 
 export default function ReviewPage() {
   return (

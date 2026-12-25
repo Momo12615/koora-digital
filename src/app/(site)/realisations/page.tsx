@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/data/seo';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { CTASection } from '@/components/sections/CTASection';
 import { getEntries } from '@/server/content';
 import { PortfolioGrid } from '@/components/sections/PortfolioGrid';
 
-export const metadata: Metadata = {
-  title: 'Réalisations',
-  description: 'Les projets de Koora Digital : identités visuelles, sites web, applications mobiles, campagnes et vidéos.',
-};
+export const metadata = pageMetadata({
+  title: 'Réalisations : sites web, logos et campagnes en Guinée',
+  description: 'Les projets de Koora Digital, agence à Conakry : identités visuelles, sites web, applications mobiles, campagnes et vidéos.',
+  path: '/realisations',
+});
 
 export default async function Realisations() {
   const projects = await getEntries('realisations');

@@ -34,6 +34,12 @@ Chaque formation a une page d'inscription à partager, `/inscription/<slug>`. Le
 Les clients écrivent leur avis sur `/avis` (table `reviews`). Il arrive dans « Avis reçus » ; le publier crée un
 témoignage, affiché sur la page d'accueil.
 
+## Référencement
+
+`src/data/seo.ts` contient l'adresse du site (à changer si le nom de domaine change). `/sitemap.xml` et `/robots.txt`
+sont produits par `src/app/sitemap.ts` et `src/app/robots.ts` ; la fiche de l'agence lue par Google et les IA, par
+`src/components/seo/AgencyData.tsx`.
+
 ## Organisation
 
 | Dossier | Contenu |

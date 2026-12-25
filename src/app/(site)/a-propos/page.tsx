@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/data/seo';
 import { CheckCircle } from 'lucide-react';
 import { PageBanner } from '@/components/ui/PageBanner';
 import { SectionTitle } from '@/components/ui/SectionTitle';
@@ -9,10 +9,11 @@ import { Block } from '@/animations/Block';
 import { getIcon } from '@/data/icons';
 import { getEntries, getPresentation } from '@/server/content';
 
-export const metadata: Metadata = {
-  title: 'Présentation',
-  description: "Vision, mission, valeurs et équipe de Koora Digital, agence de communication digitale à Conakry.",
-};
+export const metadata = pageMetadata({
+  title: 'Présentation de l’agence à Conakry',
+  description: 'Vision, mission, valeurs et équipe de Koora Digital, agence de communication digitale à Conakry, Guinée.',
+  path: '/a-propos',
+});
 
 export default async function About() {
   const [page, values, [director, ...members]] = await Promise.all([getPresentation(), getEntries('valeurs'), getEntries('equipe')]);
