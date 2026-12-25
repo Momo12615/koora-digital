@@ -10,11 +10,13 @@ interface AdminPageProps {
   /** Boutons à droite du titre. */
   actions?: ReactNode;
   stats?: Stat[];
+  /** Grande carte placée avant les chiffres. */
+  lead?: ReactNode;
   children: ReactNode;
 }
 
 /** Page du back-office : bandeau, chiffres, contenu. L'ancienne page s'efface pendant que la nouvelle monte bloc par bloc. */
-export const AdminPage = ({ title, intro, back, actions, stats, children }: AdminPageProps) => (
+export const AdminPage = ({ title, intro, back, actions, stats, lead, children }: AdminPageProps) => (
   <ViewTransition exit="page-out" default="none">
     <div>
       <div className="relative overflow-hidden bg-petrol bg-grid text-white px-4 sm:px-8 pt-8 pb-28">
@@ -36,7 +38,7 @@ export const AdminPage = ({ title, intro, back, actions, stats, children }: Admi
       </div>
       <div className="relative -mt-20 px-4 sm:px-8 pb-10">
         <div className="max-w-6xl mx-auto">
-          {stats && <StatCards stats={stats} />}
+          {stats && <StatCards stats={stats} lead={lead} />}
           {children}
         </div>
       </div>

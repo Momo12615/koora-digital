@@ -18,8 +18,9 @@ export interface Stat {
 
 const CARD = 'rise h-full flex flex-col gap-1 p-4 sm:p-5 rounded-xl bg-white shadow-sm border-2 border-transparent';
 
-export const StatCards = ({ stats }: { stats: Stat[] }) => (
+export const StatCards = ({ stats, lead }: { stats: Stat[]; lead?: ReactNode }) => (
   <ul aria-label="Chiffres" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+    {lead && <li className="col-span-2">{lead}</li>}
     {stats.map(({ label, value, icon: Icon, hint, to, alert }, index) => {
       const content: ReactNode = (
         <>
