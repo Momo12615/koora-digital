@@ -1,0 +1,13 @@
+node_modules/
+create_buckets.mjs
+reference/
+dist/
+LENAPILA_ASSISTANCE_URGENCE/
+.env
+test.js
+principe.md
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo

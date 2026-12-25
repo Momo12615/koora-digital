@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+/* ─── Koora Digital — Design Tokens Tailwind v4 ───────────────────────────── */
+@theme {
+  /* Polices de caractères */
+  --font-poppins: var(--next-poppins), sans-serif;
+  --font-inter: var(--next-inter), sans-serif;
+
+  /* Couleurs de marque */
+  --color-orange: #F59E0B;
+  --color-orange-light: #FACC15;
+  --color-orange-dark: #D97706;
+  
+  --color-petrol: #083D4A;
+  --color-petrol-light: #0A4F5E;
+  --color-petrol-lighter: #0E6B80;
+
+  /* Couleurs secondaires */
+  --color-blue: #0EA5E9;
+  --color-green: #22C55E;
+  --color-red: #EF4444;
+  --color-yellow: #FACC15;
+
+  /* Neutres */
+  --color-white: #FFFFFF;
+  --color-black: #111827;
+  --color-gray: #6B7280;
+  --color-gray-light: #F3F4F6;
+  --color-gray-medium: #E5E7EB;
+  --color-gray-dark: #374151;
+
+  /* Raccourcis sémantiques pour le projet */
+  --color-kd-blue: #0EA5E9;
+  --color-kd-green: #22C55E;
+  --color-kd-red: #EF4444;
+  --color-kd-yellow: #FACC15;
+  --color-kd-black: #111827;
+  --color-kd-gray: #6B7280;
+
+  /* Ombres de la charte */
+  --shadow-sm: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.12);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,.20);
+
+  /* Rayons de la charte : 6px pour les champs, 12px pour boutons et cartes */
+  --radius-sm: 6px;
+  --radius-xl: 12px;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+    color: #111827;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #F59E0B;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D97706;
+  }
+}
+
+/* ─── Utilities / Classes utilitaires explicites ────────────────────────── */
+@utility bg-gradient-cta {
+  background: linear-gradient(to right, #F59E0B, #FACC15);
+}
+
+@utility bg-gradient-accent {
+  background: linear-gradient(to right, #F59E0B, #EF4444);
+}
+
+@utility bg-gradient-blue {
+  background: linear-gradient(to right, #0EA5E9, #00BCD4);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Estompe le haut des scènes 3D pour garder les textes lisibles */
+@utility fade-top {
+  mask-image: linear-gradient(to bottom, transparent 30%, black 75%);
+}
+
+@utility field {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  background-color: #FFFFFF;
+  color: #111827;
+  border: 1px solid #6B7280;
+  border-radius: 6px;
+
+  &::placeholder {
+    color: #6B7280;
+  }
+  &:focus {
+    outline: 2px solid #F59E0B;
+    outline-offset: 0;
+    border-color: #083D4A;
+  }
+  &[aria-invalid="true"] {
+    border-color: #EF4444;
+  }
+}
+
+@utility section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@utility section-padding-sm {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Le fond orange balaie la ligne au survol */
+@utility service-row {
+  background: linear-gradient(#F59E0B, #F59E0B) no-repeat left / 0% 100%;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover, &:focus-visible {
+    background-size: 100% 100%;
+    padding-inline: 24px;
+  }
+}
+
+@utility container-koora {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@utility transition-koora {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Une page marquée `data-page-seule`, comme la 404, s'affiche sans le menu ni le pied de page */
+body:has([data-page-seule]) :is(nav[aria-label='Navigation principale'], footer) {
+  display: none;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-down { animation: slideDown 0.4s ease-out forwards; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+/*
+ * Les pages arrivent déjà rendues par le serveur : on masque les blocs animés
+ * jusqu'à ce que GSAP les prenne en charge, pour éviter un clignotement.
+ * Sans réponse du JavaScript après 4 s, tout s'affiche quand même.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-block='waiting'] {
+    opacity: 0;
+    animation: blockFallback 0s linear 4s forwards;
+  }
+}
+
+@keyframes blockFallback {
+  to { opacity: 1; }
+}
+
+/* Respecte le réglage système « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Back-office ────────────────────────────────────────────────────────── */
+
+/* Arrivée d'un bloc ; `--order` décale les blocs les uns après les autres */
+@utility rise {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--order, 0) * 45ms) backwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes leave {
+  to { opacity: 0; transform: translateY(-16px); }
+}
+
+@keyframes shrink {
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+@keyframes growUp {
+  from { transform: scaleY(0); }
+}
+
+@utility grow-up {
+  transform-origin: bottom;
+  animation: growUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--order, 0) * 15ms + 0.2s) backwards;
+}
+
+/* Fenêtre de confirmation : apparaît et disparaît en fondu */
+@utility dialog-koora {
+  opacity: 0;
+  translate: 0 24px;
+  scale: 0.95;
+  transition: opacity 0.25s ease, translate 0.25s ease, scale 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+
+  &::backdrop {
+    background-color: rgb(8 61 74 / 0);
+    transition: background-color 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+
+    &::backdrop {
+      background-color: rgb(8 61 74 / 0.6);
+    }
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 24px;
+      scale: 0.95;
+
+      &::backdrop {
+        background-color: rgb(8 61 74 / 0);
+      }
+    }
+  }
+}
+
+/* Transitions entre deux états (<ViewTransition> de React) */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-out) {
+  animation: leave 0.2s ease-in both;
+}
+
+::view-transition-group(.item) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-new(.item-in) {
+  animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-old(.item-out) {
+  animation: shrink 0.25s ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

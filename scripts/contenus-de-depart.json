@@ -1,0 +1,705 @@
+{
+  "realisations": [
+    {
+      "slug": "refonte-identite-visuelle-societe-miniere-sa",
+      "data": {
+        "title": "Refonte Identité Visuelle",
+        "subtitle": "",
+        "category": "Branding",
+        "description": "Refonte complète de l'identité visuelle avec création d'un nouveau logo, charte graphique et supports de communication.",
+        "client": "Société Minière SA",
+        "year": "2024",
+        "tags": [
+          "Logo",
+          "Charte graphique",
+          "Identité visuelle"
+        ],
+        "service": "branding",
+        "image": "",
+        "tone": "petrol",
+        "icon": "Pickaxe"
+      }
+    },
+    {
+      "slug": "site-e-commerce-boutique-mode-africaine",
+      "data": {
+        "title": "Site E-commerce",
+        "subtitle": "Boutique Mode Africaine",
+        "category": "Web",
+        "description": "Développement d'une plateforme e-commerce moderne avec catalogue, panier, paiement mobile money et tableau de bord admin.",
+        "client": "AfriStyle Boutique",
+        "year": "2024",
+        "tags": [
+          "React",
+          "E-commerce",
+          "Design"
+        ],
+        "service": "web-mobile",
+        "image": "",
+        "tone": "orange",
+        "icon": "Shirt"
+      }
+    },
+    {
+      "slug": "campagne-social-media-lancement-produit",
+      "data": {
+        "title": "Campagne Social Media",
+        "subtitle": "Lancement Produit",
+        "category": "Social Media",
+        "description": "Stratégie et exécution complète d'une campagne de lancement incluant création de contenu, gestion des posts et publicités.",
+        "client": "Boissons Fraîcheur+",
+        "year": "2024",
+        "tags": [
+          "Facebook",
+          "Instagram",
+          "TikTok",
+          "Contenu"
+        ],
+        "service": "community",
+        "image": "",
+        "tone": "blue",
+        "icon": "CupSoda"
+      }
+    },
+    {
+      "slug": "application-mobile-gestion-de-livraisons",
+      "data": {
+        "title": "Application Mobile",
+        "subtitle": "Gestion de Livraisons",
+        "category": "Mobile",
+        "description": "Application mobile de gestion de livraisons en temps réel avec tracking GPS, notifications push et interface livreur/client.",
+        "client": "DeliverFast GN",
+        "year": "2023",
+        "tags": [
+          "Flutter",
+          "App Mobile",
+          "UX Design"
+        ],
+        "service": "web-mobile",
+        "image": "",
+        "tone": "yellow",
+        "icon": "Package"
+      }
+    },
+    {
+      "slug": "spot-publicitaire-ramadan-campaign",
+      "data": {
+        "title": "Spot Publicitaire",
+        "subtitle": "Ramadan Campaign",
+        "category": "Audiovisuel",
+        "description": "Conception et production d'un spot publicitaire de 30 secondes pour une campagne Ramadan avec motion design et voix off.",
+        "client": "Supermarché Al-Amin",
+        "year": "2024",
+        "tags": [
+          "Production vidéo",
+          "Motion design",
+          "Publicité"
+        ],
+        "service": "audiovisuel",
+        "image": "",
+        "tone": "orange",
+        "icon": "ShoppingBasket"
+      }
+    },
+    {
+      "slug": "strategie-marketing-digital-clinique-sante",
+      "data": {
+        "title": "Stratégie Marketing Digital",
+        "subtitle": "Clinique Santé",
+        "category": "Marketing",
+        "description": "Élaboration et mise en oeuvre d'une stratégie marketing digital complète incluant SEO, publicités Google et suivi analytique.",
+        "client": "Clinique Espoir",
+        "year": "2023",
+        "tags": [
+          "SEO",
+          "Google Ads",
+          "Analytics"
+        ],
+        "service": "marketing",
+        "image": "",
+        "tone": "petrol",
+        "icon": "HeartPulse"
+      }
+    },
+    {
+      "slug": "refonte-site-institutionnel-ong-locale",
+      "data": {
+        "title": "Refonte Site Institutionnel",
+        "subtitle": "ONG Locale",
+        "category": "Web",
+        "description": "Refonte complète du site web avec nouvelle charte graphique, contenu optimisé SEO et intégration formulaires de dons.",
+        "client": "ONG Avenir Jeunes",
+        "year": "2024",
+        "tags": [
+          "WordPress",
+          "Design",
+          "Responsive"
+        ],
+        "service": "web-mobile",
+        "image": "",
+        "tone": "blue",
+        "icon": "Sprout"
+      }
+    },
+    {
+      "slug": "formation-community-management-groupe-20-personnes",
+      "data": {
+        "title": "Formation Community Management",
+        "subtitle": "Groupe 20 personnes",
+        "category": "Formation",
+        "description": "Formation intensive de 4 jours pour une équipe de 20 professionnels sur le community management et la création de contenu.",
+        "client": "Groupe Bancaire National",
+        "year": "2024",
+        "tags": [
+          "Formation",
+          "Social Media",
+          "Certification"
+        ],
+        "service": "formation",
+        "image": "",
+        "tone": "petrol",
+        "icon": "Landmark"
+      }
+    },
+    {
+      "slug": "branding-complet-restaurant-fusion",
+      "data": {
+        "title": "Branding Complet",
+        "subtitle": "Restaurant Fusion",
+        "category": "Branding",
+        "description": "Création complète de l'identité de marque incluant logo, carte des menus, signalétique intérieure et profils réseaux sociaux.",
+        "client": "Restaurant Saveurs d'Afrique",
+        "year": "2023",
+        "tags": [
+          "Logo",
+          "Menu design",
+          "Signalétique"
+        ],
+        "service": "branding",
+        "image": "",
+        "tone": "orange",
+        "icon": "Utensils"
+      }
+    }
+  ],
+  "services": [
+    {
+      "slug": "branding",
+      "data": {
+        "title": "Branding & Identité Visuelle",
+        "shortDesc": "Créons une identité de marque forte, mémorable et cohérente qui vous démarque.",
+        "fullDesc": "Nous concevons des identités visuelles percutantes qui reflètent l'essence de votre marque. Logo, charte graphique, univers visuel — nous donnons vie à votre vision.",
+        "livrables": [
+          "Création ou refonte de logo",
+          "Charte graphique complète",
+          "Guide de style et identité visuelle",
+          "Templates de communication",
+          "Mockups et applications"
+        ],
+        "price": "Sur devis",
+        "icon": "Palette",
+        "url": ""
+      }
+    },
+    {
+      "slug": "web-mobile",
+      "data": {
+        "title": "Développement Web & Mobile",
+        "shortDesc": "Sites web, applications mobiles et plateformes digitales modernes et performants.",
+        "fullDesc": "Nous développons des solutions digitales sur mesure : sites vitrines, e-commerce, applications mobiles iOS/Android, tableaux de bord et plateformes métiers.",
+        "livrables": [
+          "Site vitrine / landing page",
+          "E-commerce complet",
+          "Application mobile (iOS & Android)",
+          "Dashboard & backoffice",
+          "API & intégrations"
+        ],
+        "price": "Sur devis",
+        "icon": "Globe",
+        "url": ""
+      }
+    },
+    {
+      "slug": "marketing",
+      "data": {
+        "title": "Marketing Digital",
+        "shortDesc": "Stratégies digitales pour booster votre visibilité et générer des leads qualifiés.",
+        "fullDesc": "SEO, SEA, email marketing, stratégie de contenu — nous mettons en place des stratégies digitales data-driven pour atteindre vos objectifs de croissance.",
+        "livrables": [
+          "Audit & stratégie digitale",
+          "Référencement SEO",
+          "Campagnes Google Ads",
+          "Email marketing",
+          "Reporting & analytics"
+        ],
+        "price": "Dès 150 000 GNF/mois",
+        "icon": "TrendingUp",
+        "url": ""
+      }
+    },
+    {
+      "slug": "community",
+      "data": {
+        "title": "Community Management",
+        "shortDesc": "Gestion professionnelle de vos réseaux sociaux pour engager et fidéliser votre audience.",
+        "fullDesc": "Nous gérons votre présence sur les réseaux sociaux avec une stratégie éditoriale cohérente, des contenus engageants et une modération active.",
+        "livrables": [
+          "Stratégie éditoriale",
+          "Création de contenu (posts, stories, reels)",
+          "Planification et publication",
+          "Modération & engagement",
+          "Rapport mensuel de performance"
+        ],
+        "price": "Dès 100 000 GNF/mois",
+        "icon": "Users",
+        "url": ""
+      }
+    },
+    {
+      "slug": "publicite",
+      "data": {
+        "title": "Publicité Digitale (Ads)",
+        "shortDesc": "Campagnes publicitaires ciblées sur Meta, Google, TikTok pour maximiser votre ROI.",
+        "fullDesc": "Nous concevons et gérons vos campagnes publicitaires sur les principales plateformes digitales avec un suivi rigoureux des performances et une optimisation continue.",
+        "livrables": [
+          "Stratégie publicitaire",
+          "Création des visuels et copies",
+          "Gestion des campagnes (Meta Ads, Google Ads, TikTok Ads)",
+          "A/B Testing",
+          "Optimisation & reporting"
+        ],
+        "price": "Sur devis",
+        "icon": "Megaphone",
+        "url": ""
+      }
+    },
+    {
+      "slug": "contenu",
+      "data": {
+        "title": "Création de Contenu",
+        "shortDesc": "Contenus visuels et éditoriaux de qualité professionnelle pour tous vos supports.",
+        "fullDesc": "Photos, vidéos, infographies, articles de blog — nous créons des contenus percutants qui racontent votre histoire et engagent votre audience.",
+        "livrables": [
+          "Shooting photo professionnel",
+          "Production vidéo & montage",
+          "Infographies & motion design",
+          "Copywriting & articles de blog",
+          "Contenu pour réseaux sociaux"
+        ],
+        "price": "Sur devis",
+        "icon": "Camera",
+        "url": ""
+      }
+    },
+    {
+      "slug": "audiovisuel",
+      "data": {
+        "title": "Production Audiovisuelle",
+        "shortDesc": "Spots publicitaires, films d'entreprise, reportages et interviews professionnels.",
+        "fullDesc": "Notre équipe de production audiovisuelle crée des contenus vidéo de haute qualité pour valoriser votre marque, former vos équipes ou communiquer avec vos clients.",
+        "livrables": [
+          "Spot publicitaire TV / digital",
+          "Film d'entreprise",
+          "Reportage & interviews",
+          "Motion design & animation",
+          "Post-production complète"
+        ],
+        "price": "Sur devis",
+        "icon": "Video",
+        "url": ""
+      }
+    },
+    {
+      "slug": "formation",
+      "data": {
+        "title": "Formation Digitale",
+        "shortDesc": "Formations pratiques et certifiantes pour maîtriser les outils du digital.",
+        "fullDesc": "Nous proposons des formations adaptées aux professionnels et entrepreneurs désireux de développer leurs compétences digitales, du niveau débutant à expert.",
+        "livrables": [
+          "Formations en groupe ou individuel",
+          "Modules pratiques et concrets",
+          "Support de cours inclus",
+          "Certificat de participation",
+          "Suivi post-formation"
+        ],
+        "price": "Dès 50 000 GNF",
+        "icon": "GraduationCap",
+        "url": ""
+      }
+    }
+  ],
+  "formations": [
+    {
+      "slug": "reseaux-sociaux",
+      "data": {
+        "category": "Marketing",
+        "title": "Maîtriser les Réseaux Sociaux",
+        "description": "Apprenez à créer du contenu engageant, gérer vos communautés et développer votre présence sur Facebook, Instagram, TikTok et LinkedIn.",
+        "duration": "3 jours (21h)",
+        "level": "Débutant",
+        "price": "150 000 GNF",
+        "topics": [
+          "Stratégie social media",
+          "Création de contenu",
+          "Algorithmes & portée",
+          "Outils de planification",
+          "Analyse des statistiques"
+        ],
+        "popular": true,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "marketing-digital",
+      "data": {
+        "category": "Marketing",
+        "title": "Marketing Digital Complet",
+        "description": "Formation intensive couvrant SEO, publicité en ligne, email marketing et analytics pour booster votre business.",
+        "duration": "5 jours (35h)",
+        "level": "Intermédiaire",
+        "price": "300 000 GNF",
+        "topics": [
+          "SEO & référencement",
+          "Google Ads",
+          "Meta Ads",
+          "Email marketing",
+          "Google Analytics"
+        ],
+        "popular": true,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "creation-contenu",
+      "data": {
+        "category": "Création",
+        "title": "Création de Contenu Visuel",
+        "description": "Maîtrisez Canva, Adobe Express et les outils IA pour créer des visuels professionnels sans être graphiste.",
+        "duration": "2 jours (14h)",
+        "level": "Débutant",
+        "price": "100 000 GNF",
+        "topics": [
+          "Design avec Canva",
+          "Retouche photo basique",
+          "Création de visuels",
+          "Templates professionnels",
+          "Outils IA créatifs"
+        ],
+        "popular": false,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "community-management",
+      "data": {
+        "category": "Marketing",
+        "title": "Community Management Pro",
+        "description": "Devenez un community manager expert : stratégie éditoriale, gestion de crise, outils de modération et reporting.",
+        "duration": "4 jours (28h)",
+        "level": "Intermédiaire",
+        "price": "200 000 GNF",
+        "topics": [
+          "Stratégie éditoriale",
+          "Calendrier de contenu",
+          "Gestion de crise",
+          "Outils de gestion",
+          "KPIs & reporting"
+        ],
+        "popular": false,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "creation-site-web",
+      "data": {
+        "category": "Développement",
+        "title": "Créer Son Site Web",
+        "description": "Créez votre site web professionnel sans coder avec WordPress, optimisé pour le référencement.",
+        "duration": "3 jours (21h)",
+        "level": "Débutant",
+        "price": "150 000 GNF",
+        "topics": [
+          "WordPress",
+          "Design de site",
+          "SEO de base",
+          "Hébergement & domaine",
+          "Maintenance"
+        ],
+        "popular": false,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "video-montage",
+      "data": {
+        "category": "Création",
+        "title": "Montage Vidéo & Reels",
+        "description": "Créez des vidéos professionnelles pour vos réseaux sociaux avec CapCut, DaVinci Resolve et les outils mobiles.",
+        "duration": "3 jours (21h)",
+        "level": "Débutant",
+        "price": "150 000 GNF",
+        "topics": [
+          "CapCut avancé",
+          "DaVinci Resolve base",
+          "Storytelling vidéo",
+          "Transitions & effets",
+          "Sous-titrage & musique"
+        ],
+        "popular": true,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "branding-identite",
+      "data": {
+        "category": "Branding",
+        "title": "Construire son Identité de Marque",
+        "description": "Définissez votre positionnement, créez votre charte graphique et construisez une marque forte et cohérente.",
+        "duration": "2 jours (14h)",
+        "level": "Tous niveaux",
+        "price": "120 000 GNF",
+        "topics": [
+          "Stratégie de marque",
+          "Identité visuelle",
+          "Charte graphique",
+          "Ton & voix de marque",
+          "Application pratique"
+        ],
+        "popular": false,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    },
+    {
+      "slug": "publicite-meta",
+      "data": {
+        "category": "Marketing",
+        "title": "Publicité Meta & TikTok Ads",
+        "description": "Maîtrisez la création et la gestion de campagnes publicitaires performantes sur Facebook, Instagram et TikTok.",
+        "duration": "3 jours (21h)",
+        "level": "Intermédiaire",
+        "price": "200 000 GNF",
+        "topics": [
+          "Pixel Meta & tracking",
+          "Ciblage avancé",
+          "Création de publicités",
+          "Optimisation & budget",
+          "Analyse des résultats"
+        ],
+        "popular": false,
+        "open": true,
+        "image": "",
+        "startDate": "",
+        "place": "",
+        "seats": ""
+      }
+    }
+  ],
+  "equipe": [
+    {
+      "slug": "moussoukoura-diawara",
+      "data": {
+        "name": "Moussoukoura Diawara",
+        "role": "Directeur Général Superviseur",
+        "bio": "Leader visionnaire et superviseur général de KOORA Digital. Il coordonne l'ensemble des pôles et garantit l'excellence des livrables pour chaque client.",
+        "image": "",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com"
+      }
+    },
+    {
+      "slug": "sory-keita",
+      "data": {
+        "name": "Sory Keita",
+        "role": "Chargé de Formation & Création Numérique",
+        "bio": "Expert en formation digitale et création de contenu numérique. Il accompagne les apprenants et conçoit des programmes pédagogiques adaptés aux réalités africaines.",
+        "image": "",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com"
+      }
+    },
+    {
+      "slug": "fode-momo-soumah",
+      "data": {
+        "name": "Fodé Momo Soumah",
+        "role": "Chargé de Formation & Création Numérique",
+        "bio": "Passionné par la création numérique, il développe des contenus pédagogiques innovants et accompagne les structures dans leur montée en compétences digitales.",
+        "image": "/membreAssets/momo.jpeg",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com"
+      }
+    },
+    {
+      "slug": "hassimiou-thioye",
+      "data": {
+        "name": "Hassimiou Thioye",
+        "role": "Secrétaire",
+        "bio": "Pilier organisationnel de KOORA Digital, il assure la coordination administrative, la gestion des communications et le bon fonctionnement quotidien de l'équipe.",
+        "image": "/membreAssets/thioye.jpeg",
+        "linkedin": "https://linkedin.com",
+        "facebook": ""
+      }
+    },
+    {
+      "slug": "jean-michel-habah",
+      "data": {
+        "name": "Jean Michel Habah",
+        "role": "Chargé de Community Management",
+        "bio": "Stratège des réseaux sociaux, il anime et développe les communautés de nos clients avec des contenus engageants et une approche data-driven.",
+        "image": "/membreAssets/michel.jpeg",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com"
+      }
+    },
+    {
+      "slug": "alhassane-bangoura",
+      "data": {
+        "name": "Alhassane Bangoura",
+        "role": "Chargé de Community Management",
+        "bio": "Créatif et rigoureux, il gère la présence digitale de nos clients sur les plateformes sociales avec une veille permanente et une modération proactive.",
+        "image": "/membreAssets/alhassane.jpeg",
+        "linkedin": "https://linkedin.com",
+        "facebook": "https://facebook.com"
+      }
+    }
+  ],
+  "temoignages": [
+    {
+      "slug": "abdoulaye-keita",
+      "data": {
+        "name": "Abdoulaye Keita",
+        "role": "Directeur Marketing",
+        "company": "Keita & Fils",
+        "quote": "KOORA Digital a complètement repensé notre image de marque et notre écosystème e-commerce. Un professionnalisme rare et des résultats au rendez-vous.",
+        "stars": "5"
+      }
+    },
+    {
+      "slug": "mariama-toure",
+      "data": {
+        "name": "Mariama Touré",
+        "role": "Fondatrice",
+        "company": "Touré Conseil",
+        "quote": "L'équipe est réactive, créative et à l'écoute. Le site web développé pour notre agence est moderne, rapide et nous apporte quotidiennement de nouveaux clients.",
+        "stars": "5"
+      }
+    }
+  ],
+  "valeurs": [
+    {
+      "slug": "innovation",
+      "data": {
+        "title": "Innovation",
+        "desc": "Nous sommes constamment à la recherche de nouvelles idées et technologies pour offrir des solutions avant-gardistes à nos clients.",
+        "icon": "Lightbulb"
+      }
+    },
+    {
+      "slug": "excellence",
+      "data": {
+        "title": "Excellence",
+        "desc": "Nous nous engageons à fournir des services de la plus haute qualité, en visant la perfection dans chaque projet.",
+        "icon": "Award"
+      }
+    },
+    {
+      "slug": "creativite",
+      "data": {
+        "title": "Créativité",
+        "desc": "Nous encourageons la pensée originale et la conception de solutions uniques qui captivent et engagent.",
+        "icon": "Palette"
+      }
+    },
+    {
+      "slug": "confiance",
+      "data": {
+        "title": "Confiance",
+        "desc": "Nous bâtissons des relations solides avec nos clients basées sur la transparence, l'intégrité et le respect mutuel.",
+        "icon": "Handshake"
+      }
+    },
+    {
+      "slug": "transparence",
+      "data": {
+        "title": "Transparence",
+        "desc": "Nous communiquons ouvertement et honnêtement avec nos clients à chaque étape du processus.",
+        "icon": "Eye"
+      }
+    },
+    {
+      "slug": "proximite",
+      "data": {
+        "title": "Proximité",
+        "desc": "Nous cultivons une relation de partenariat étroite avec nos clients, en étant à l'écoute de leurs besoins.",
+        "icon": "Users"
+      }
+    }
+  ],
+  "infos": {
+    "phone": "+224 614 92 30 15",
+    "whatsapp": "+224 625 04 16 92",
+    "email": "Kooraguinea@gmail.com",
+    "address": "Conakry, République de Guinée",
+    "facebook": "https://facebook.com",
+    "linkedin": "https://linkedin.com",
+    "tiktok": "https://tiktok.com",
+    "youtube": "https://youtube.com",
+    "heroTitle": "Transformons vos idées en",
+    "heroHighlight": "expériences digitales.",
+    "heroText": "Koora Digital est votre partenaire stratégique pour concevoir des identités marquantes, des applications web et mobiles robustes, et des campagnes marketing à fort impact.",
+    "stat1Value": "50+",
+    "stat1Label": "Projets livrés",
+    "stat2Value": "25+",
+    "stat2Label": "Clients partenaires",
+    "stat3Value": "150+",
+    "stat3Label": "Professionnels formés",
+    "stat4Value": "98%",
+    "stat4Label": "Satisfaction client"
+  },
+  "presentation": {
+    "bannerTitle": "Présentation de Koora",
+    "introTitle": "Votre Partenaire dans la Révolution Numérique",
+    "introText": "KOORA Digital est une agence de communication digitale et d'ingénierie numérique. Nous accompagnons les marques, les startups et les institutions dans leur transformation grâce à des solutions visuelles et technologiques sur mesure.\n\nNotre équipe d'ingénieurs, designers, marketeurs et formateurs se mobilise pour offrir un accompagnement complet de l'idée initiale à la livraison finale, en combinant sens esthétique aiguisé et expertise technique.",
+    "strengths": [
+      "Approche mobile-first & responsive",
+      "Stratégies axées sur la performance",
+      "Équipe experte locale et internationale"
+    ],
+    "vision": "Devenir la référence africaine en innovation digitale, en accompagnant les entreprises, marques et entrepreneurs dans leur transformation numérique.",
+    "mission": "Accompagner la transformation digitale en Guinée et en Afrique à travers des stratégies innovantes, la conception de solutions numériques adaptées aux réalités locales, et le partage de compétences via des formations de qualité.",
+    "plan": [
+      "Développement et prestation de services en marketing digital.",
+      "Proposition de solutions numériques sur-mesure aux particuliers, entreprises et organisations.",
+      "Organisation de formations professionnelles dans différents domaines du numérique."
+    ],
+    "valuesTitle": "Les Valeurs Qui Nous Animent",
+    "teamTitle": "L'Équipe Derrière l'Excellence"
+  }
+}
