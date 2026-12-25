@@ -24,6 +24,9 @@ const isWebAddress = (value: string) => {
 
 const LIMITS = { text: 200, textarea: 3000 };
 
+/** « www.exemple.com » est accepté : on ajoute le début de l'adresse. */
+export const completeUrl = (typed: string) => (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(typed) ? `https://${typed}` : typed);
+
 /** Lit un formulaire selon sa description et renvoie les valeurs propres et les erreurs à corriger. */
 export const readForm = (groups: FieldGroup[], form: FormData) => {
   const values: Values = {};
@@ -32,8 +35,7 @@ export const readForm = (groups: FieldGroup[], form: FormData) => {
   for (const field of groups.flatMap((group) => group.fields)) {
     const { name, kind, required } = field;
     const typed = String(form.get(name) ?? '').trim();
-    // « www.exemple.com » est accepté : on ajoute le début de l'adresse.
-    const raw = kind === 'url' && /^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(typed) ? `https://${typed}` : typed;
+    const raw = kind === 'url' ? completeUrl(typed) : typed;
 
     if (kind === 'toggle') {
       values[name] = raw === 'on';

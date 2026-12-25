@@ -5,6 +5,7 @@ import { Circle, CircleCheck, KeyRound, MonitorSmartphone } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { changePassword } from '../actions';
+import { PanelTitle } from './PanelTitle';
 import { PasswordInput } from './PasswordInput';
 import { useSave } from './useSave';
 
@@ -29,10 +30,7 @@ export const PasswordPanel = () => {
   return (
     <div className="grid lg:grid-cols-[1fr_360px]">
       <form onSubmit={onSubmit} noValidate className="p-5 sm:p-8 space-y-5">
-        <div className="flex items-center gap-4">
-          <span className="p-3 rounded-xl bg-orange/15 text-petrol"><KeyRound size={24} aria-hidden="true" /></span>
-          <h2 className="text-xl text-petrol">Changer mon mot de passe</h2>
-        </div>
+        <PanelTitle icon={KeyRound} title="Changer mon mot de passe" />
         <PasswordInput key={`actuel-${round}`} name="current" label="Mot de passe actuel" autoComplete="current-password" error={errors.current} />
         <PasswordInput key={`nouveau-${round}`} name="next" label="Nouveau mot de passe" autoComplete="new-password" error={errors.next} onChange={setPassword} />
         <Button type="submit" size="lg" disabled={saving} className="w-full sm:w-auto">{saving ? 'Enregistrement…' : 'Changer le mot de passe'}</Button>

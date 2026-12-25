@@ -225,7 +225,7 @@ const statFields = ([1, 2, 3, 4] as const).flatMap((n): (Field & { name: keyof S
   { name: `stat${n}Label`, label: `Texte sous le chiffre ${n}`, kind: 'text', placeholder: 'Ex : Projets livrés' },
 ]);
 
-export const SETTINGS_GROUPS: (FieldGroup & { fields: (Field & { name: keyof SiteSettings })[] })[] = [
+export const SETTINGS_GROUPS: (Omit<FieldGroup, 'fields'> & { fields: (Field & { name: keyof SiteSettings })[] })[] = [
   {
     title: 'Vos coordonnées',
     help: 'Affichées sur la page Contact et en bas de toutes les pages.',
