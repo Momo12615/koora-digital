@@ -42,7 +42,8 @@ export const readForm = (groups: FieldGroup[], form: FormData) => {
       continue;
     }
     if (kind === 'lines') {
-      const lines = raw.split('\n').map((line) => line.trim()).filter(Boolean);
+      // Une seule zone de texte, ou un champ par ligne.
+      const lines = form.getAll(name).flatMap((part) => String(part).split('\n')).map((line) => line.trim()).filter(Boolean);
       values[name] = lines;
       if (required && !lines.length) errors[name] = 'Écrivez au moins une ligne.';
       else if (lines.length > 30 || lines.some((line) => line.length > LIMITS.text)) {

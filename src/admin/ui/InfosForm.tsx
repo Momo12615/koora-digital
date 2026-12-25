@@ -1,22 +1,20 @@
 'use client';
 
-import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ChartNoAxesColumn, ExternalLink, Facebook, House, Linkedin, Mail, MapPin, MessageCircle, Music2, Phone, Share2, Youtube,
   type LucideIcon,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { isProfile, telLink, whatsappLink } from '@/data/links';
 import type { SiteSettings } from '@/data/types';
 import { saveSettings } from '../actions';
 import { SETTINGS_GROUPS } from '../schema';
 import { completeUrl } from '../validate';
 import { Badge } from './ContentCard';
-import { describe, FieldShell } from './FieldShell';
+import { PANEL, Preview, SPLIT, TextField, TILE } from './Panels';
 import { PanelTitle } from './PanelTitle';
 import { order } from './rise';
 import { SaveBar } from './SaveBar';
-import { useSave } from './useSave';
+import { useLiveForm } from './useLiveForm';
 
 const [CONTACT, SOCIALS, HERO, STATS] = SETTINGS_GROUPS;
 
@@ -24,19 +22,6 @@ const ICONS: Partial<Record<keyof SiteSettings, LucideIcon>> = {
   phone: Phone, whatsapp: MessageCircle, email: Mail, address: MapPin,
   facebook: Facebook, linkedin: Linkedin, tiktok: Music2, youtube: Youtube,
 };
-const INPUT_TYPES: Partial<Record<string, string>> = { phone: 'tel', email: 'email', url: 'url' };
-const PANEL = 'rise scroll-mt-4 shadow-sm bg-white rounded-xl mb-6 overflow-hidden';
-const SPLIT = 'grid lg:grid-cols-2 xl:grid-cols-[1fr_400px]';
-
-const readValues = (form: HTMLFormElement) => Object.fromEntries(new FormData(form)) as SiteSettings;
-
-/** Fond bleu pétrole à droite d'un bloc : ce que verront les visiteurs. */
-const Preview = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-col p-5 sm:p-8 bg-petrol bg-grid text-white">
-    <h3 className="mb-5 text-lg">Aperçu sur le site</h3>
-    {children}
-  </div>
-);
 
 const SocialStatus = ({ url }: { url: string }) => {
   if (!url) return <Badge className="bg-gray-medium text-black">Caché du site</Badge>;
@@ -47,39 +32,11 @@ const SocialStatus = ({ url }: { url: string }) => {
 
 /** Page « Infos du site ». Les aperçus suivent la saisie ; rien ne change sur le site avant l'enregistrement. */
 export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
-  const [live, setLive] = useState(settings);
-  const [saved, setSaved] = useState(settings);
-  const sent = useRef(settings);
-  const { errors, saving, onSubmit } = useSave(saveSettings, () => {
-    setSaved(sent.current);
-    toast.success('C’est enregistré. Le site est à jour.');
-  });
-  const changed = (Object.keys(live) as (keyof SiteSettings)[]).some((name) => live[name] !== saved[name]);
+  const { form, live, refresh, errors, saving, submit, note } = useLiveForm(saveSettings, settings);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    if (!saving) sent.current = readValues(event.currentTarget);
-    onSubmit(event);
-  };
-
-  const input = ({ name, label, help, required, placeholder, kind }: (typeof SETTINGS_GROUPS)[number]['fields'][number]) => {
-    const Icon = ICONS[name];
-    const shared = {
-      id: name, name, placeholder, defaultValue: settings[name],
-      'aria-invalid': Boolean(errors[name]), 'aria-describedby': describe(name, help, errors[name]),
-    };
-    return (
-      <FieldShell key={name} {...{ name, label, help, required }} error={errors[name]}>
-        {kind === 'textarea'
-          ? <textarea {...shared} rows={4} className="field resize-y field-sizing-content min-h-28" />
-          : (
-            <div className="relative">
-              {Icon && <Icon size={20} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-petrol pointer-events-none" />}
-              <input {...shared} type={INPUT_TYPES[kind] ?? 'text'} className={`field ${Icon ? 'pl-12!' : ''}`} />
-            </div>
-          )}
-      </FieldShell>
-    );
-  };
+  const input = (field: (typeof SETTINGS_GROUPS)[number]['fields'][number]) => (
+    <TextField key={field.name} field={field} value={settings[field.name]} error={errors[field.name]} icon={ICONS[field.name]} />
+  );
 
   const contacts = [
     { name: 'phone', text: live.phone, href: telLink(live.phone), action: 'Appeler' },
@@ -89,7 +46,7 @@ export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
   ] as const;
 
   return (
-    <form onSubmit={submit} onInput={(event) => setLive(readValues(event.currentTarget))} noValidate>
+    <form ref={form} onSubmit={submit} onInput={refresh} noValidate>
       <section id="coordonnees" style={order(5)} className={PANEL}>
         <div className={SPLIT}>
           <div className="p-5 sm:p-8 space-y-5">
@@ -115,7 +72,7 @@ export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
                 );
               })}
             </ul>
-            <p className="mt-auto pt-5 text-sm text-white/90">Cliquez sur les liens pour vérifier que vos coordonnées sont bonnes.</p>
+            <p className="mt-6 text-sm text-white/90">Cliquez sur les liens pour vérifier que vos coordonnées sont bonnes.</p>
           </Preview>
         </div>
       </section>
@@ -126,7 +83,7 @@ export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
           {SOCIALS.fields.map((field) => {
             const url = completeUrl(live[field.name].trim());
             return (
-              <div key={field.name} className="p-4 sm:p-5 rounded-xl border-2 border-gray-medium transition-colors duration-200 focus-within:border-orange">
+              <div key={field.name} className={`${TILE} p-4 sm:p-5`}>
                 {input(field)}
                 <div className="flex flex-wrap items-center justify-between gap-2 mt-3 min-h-8">
                   <SocialStatus url={url} />
@@ -163,7 +120,7 @@ export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
           {([1, 2, 3, 4] as const).map((n) => {
             const value = live[`stat${n}Value`].trim();
             return (
-              <div key={n} className="flex flex-col rounded-xl border-2 border-gray-medium overflow-hidden transition-colors duration-200 focus-within:border-orange">
+              <div key={n} className={`${TILE} flex flex-col overflow-hidden`}>
                 <div className="flex-1 min-h-32 flex flex-col items-center justify-center p-4 bg-gray-light text-center">
                   {value
                     ? <><span className="max-w-full font-poppins font-bold text-4xl text-petrol break-words">{value}</span><span className="mt-1 max-w-full text-sm text-gray-dark break-words">{live[`stat${n}Label`]}</span></>
@@ -176,7 +133,7 @@ export const InfosForm = ({ settings }: { settings: SiteSettings }) => {
         </div>
       </section>
 
-      <SaveBar saving={saving} uploading={false} note={changed ? 'Vous avez des changements à enregistrer.' : undefined} />
+      <SaveBar saving={saving} uploading={false} note={note} />
     </form>
   );
 };

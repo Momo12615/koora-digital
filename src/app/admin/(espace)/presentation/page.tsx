@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import { ExternalLink, Heart, ListChecks, Type, Users } from 'lucide-react';
-import { savePresentation } from '@/admin/actions';
-import { PRESENTATION_GROUPS } from '@/admin/schema';
 import { AdminPage } from '@/admin/ui/AdminPage';
 import { PresentationTabs } from '@/admin/ui/PresentationTabs';
-import { SettingsForm } from '@/admin/ui/SettingsForm';
+import { PresentationForm } from '@/admin/ui/PresentationForm';
 import { countContents } from '@/server/admin';
 import { requireUser } from '@/server/auth';
 import { getPresentation } from '@/server/content';
@@ -26,14 +24,14 @@ export default async function PresentationPage() {
         </a>
       )}
       stats={[
-        { label: 'Textes remplis', value: texts.filter((text) => text.length).length, icon: Type, hint: `Sur ${texts.length}` },
+        { label: 'Textes remplis', value: texts.filter((text) => text.length).length, icon: Type, hint: `Sur ${texts.length}`, to: '#qui-sommes-nous' },
         { label: 'Points forts', value: presentation.strengths.length, icon: ListChecks },
         { label: 'Valeurs visibles', value: contents.get('valeurs')?.visible ?? 0, icon: Heart, to: '/admin/valeurs' },
         { label: 'Personnes visibles', value: contents.get('equipe')?.visible ?? 0, icon: Users, to: '/admin/equipe' },
       ]}
     >
       <PresentationTabs active="textes" />
-      <SettingsForm groups={PRESENTATION_GROUPS} values={{ ...presentation }} action={savePresentation} />
+      <PresentationForm page={presentation} />
     </AdminPage>
   );
 }

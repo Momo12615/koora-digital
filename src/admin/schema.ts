@@ -261,14 +261,14 @@ export const SETTINGS_GROUPS: (Omit<FieldGroup, 'fields'> & { fields: (Field & {
   },
 ];
 
-export const PRESENTATION_GROUPS: (FieldGroup & { fields: (Field & { name: keyof Presentation })[] })[] = [
+export const PRESENTATION_GROUPS: (Omit<FieldGroup, 'fields'> & { fields: (Field & { name: keyof Presentation })[] })[] = [
   {
     title: 'Qui sommes-nous ?',
     fields: [
       { name: 'bannerTitle', label: 'Titre de la page', kind: 'text', required: true },
       { name: 'introTitle', label: 'Titre de la présentation', kind: 'text', required: true },
       { name: 'introText', label: 'Votre histoire', kind: 'textarea', required: true, help: 'Laissez une ligne vide entre deux paragraphes.' },
-      { name: 'strengths', label: 'Vos points forts', kind: 'lines', help: 'Un point par ligne.' },
+      { name: 'strengths', label: 'Vos points forts', kind: 'lines' },
     ],
   },
   {
@@ -277,7 +277,7 @@ export const PRESENTATION_GROUPS: (FieldGroup & { fields: (Field & { name: keyof
     fields: [
       { name: 'vision', label: 'Notre vision', kind: 'textarea' },
       { name: 'mission', label: 'Notre mission', kind: 'textarea' },
-      { name: 'plan', label: 'Notre plan d’action', kind: 'lines', help: 'Une action par ligne.' },
+      { name: 'plan', label: 'Notre plan d’action', kind: 'lines' },
     ],
   },
   {
