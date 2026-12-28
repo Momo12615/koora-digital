@@ -1,8 +1,7 @@
 'use client';
 
-import { Copy, ExternalLink, MessageCircle } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { copyLink } from './copyLink';
+import { ExternalLink, MessageCircle } from 'lucide-react';
+import { CopyLinkButton } from './CopyLinkButton';
 import { order } from './rise';
 
 const ACTION = 'inline-flex items-center gap-2 min-h-10 px-3 font-medium text-petrol hover:underline';
@@ -21,7 +20,7 @@ export const ShareLink = ({ url, title, help, message }: ShareLinkProps) => (
       <p className="mt-1 mb-4 text-gray-dark">{help}</p>
       <input readOnly value={url} aria-label={title} onFocus={(event) => event.target.select()} className="field mb-4" />
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => copyLink(url)}><Copy size={20} /> Copier le lien</Button>
+        <CopyLinkButton url={url} />
         <a href={`https://wa.me/?text=${encodeURIComponent(`${message} ${url}`)}`} target="_blank" rel="noopener noreferrer" className={ACTION}>
           <MessageCircle size={20} /> Partager sur WhatsApp
         </a>

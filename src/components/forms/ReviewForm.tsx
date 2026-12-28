@@ -1,19 +1,18 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { CircleCheck, Send, Star } from 'lucide-react';
+import { CircleCheck, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { describe, FieldShell } from '@/admin/ui/FieldShell';
 import { Button } from '@/components/ui/Button';
 import { QUOTE_MAX, QUOTE_MIN, type NewReview } from '@/data/reviews';
 import { saveReview } from '@/server/saveReview';
 import { Honeypot } from './Honeypot';
+import { StarPicker } from './StarPicker';
 import { sendEmail } from './submitRequest';
 
 const EMPTY_FORM: NewReview = { stars: 0, quote: '', name: '', role: '', company: '', contact: '', website: '' };
 type Errors = Partial<Record<keyof NewReview, string>>;
-
-const RATINGS = ['Très déçu', 'Déçu', 'Correct', 'Satisfait', 'Très satisfait'];
 
 const FIELDS = [
   { name: 'name', label: 'Votre nom', autoComplete: 'name', placeholder: 'Ex : Amadou Diallo', required: true, help: undefined },
@@ -34,12 +33,15 @@ export const ReviewForm = () => {
   const [data, setData] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<'editing' | 'sending' | 'done'>('editing');
-  const [hovered, setHovered] = useState(0);
   const sending = useRef(false);
 
   const change = ({ target: { name, value } }: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setData((prev) => ({ ...prev, [name]: name === 'stars' ? Number(value) : value }));
+    setData((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+  const rate = (stars: number) => {
+    setData((prev) => ({ ...prev, stars }));
+    setErrors((prev) => ({ ...prev, stars: undefined }));
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -82,27 +84,11 @@ export const ReviewForm = () => {
     );
   }
 
-  const lit = hovered || data.stars;
-
   return (
     <form onSubmit={submit} noValidate className="relative space-y-5">
       <Honeypot value={data.website} onChange={change} />
       <FieldShell name="stars" label="Votre note" required group error={errors.stars}>
-        <div className="flex flex-wrap items-center gap-x-3">
-          <div className="flex -ml-2" onMouseLeave={() => setHovered(0)}>
-            {RATINGS.map((rating, index) => {
-              const value = index + 1;
-              return (
-                <label key={rating} onMouseEnter={() => setHovered(value)} className="p-2 rounded-xl cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-petrol">
-                  <input type="radio" name="stars" value={value} checked={data.stars === value} onChange={change} className="sr-only" />
-                  <Star size={32} aria-hidden="true" className={`transition-[scale,color,fill] duration-200 ${value <= lit ? 'fill-orange text-orange scale-110' : 'text-gray'}`} />
-                  <span className="sr-only">{value} sur 5, {rating.toLowerCase()}</span>
-                </label>
-              );
-            })}
-          </div>
-          <span aria-hidden="true" className="font-medium text-petrol">{lit > 0 && RATINGS[lit - 1]}</span>
-        </div>
+        <StarPicker name="stars" value={data.stars} onChange={rate} />
       </FieldShell>
       <FieldShell name="quote" label="Votre avis" required error={errors.quote}>
         <textarea

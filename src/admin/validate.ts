@@ -22,6 +22,11 @@ const isWebAddress = (value: string) => {
   }
 };
 
+const isPageOf = (value: string, host: string) => {
+  const url = new URL(value);
+  return url.protocol === 'https:' && url.host === host && url.pathname.length > 1;
+};
+
 const LIMITS = { text: 200, textarea: 3000 };
 
 /** « www.exemple.com » est accepté : on ajoute le début de l'adresse. */
@@ -60,6 +65,8 @@ export const readForm = (groups: FieldGroup[], form: FormData) => {
       errors[name] = `Texte trop long : ${limit} caractères au maximum.`;
     } else if (kind === 'url' && (!isWebAddress(raw) || raw.length > 500)) {
       errors[name] = 'Adresse incorrecte, par exemple https://www.exemple.com';
+    } else if (kind === 'url' && field.host && !isPageOf(raw, field.host)) {
+      errors[name] = `Ce lien doit commencer par https://${field.host}/`;
     } else if (kind === 'email' && !isEmail(raw)) {
       errors[name] = 'Adresse email incorrecte, par exemple nom@exemple.com.';
     } else if (kind === 'phone' && !/^\+[\d\s().-]{8,24}$/.test(raw)) {

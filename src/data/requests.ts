@@ -21,6 +21,12 @@ export interface NewRequest {
   website: string;
 }
 
+export interface RegistrationResult {
+  status: 'saved' | 'closed' | 'failed';
+  /** Lien du groupe WhatsApp de la formation, donné aux seuls inscrits. */
+  whatsappGroup?: string;
+}
+
 export interface NewRegistration {
   /** `slug` de la formation. */
   formation: string;

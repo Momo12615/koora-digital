@@ -59,7 +59,7 @@ export const ContentList = ({ type, one, rows }: ContentListProps) => {
   const [, startFiltering] = useTransition();
   const search = plain(useDeferredValue(text).trim());
 
-  const visible = shown.filter((row) => filter.match(row) && plain(`${row.title} ${row.detail}`).includes(search));
+  const visible = shown.filter((row) => filter.match(row) && plain(`${row.title} ${row.detail} ${row.testimonial?.quote ?? ''}`).includes(search));
   const complete = visible.length === shown.length;
   const isFormations = type === 'formations';
   const asCards = isFormations || type === 'services' || type === 'equipe' || type === 'temoignages';
@@ -127,7 +127,14 @@ export const ContentList = ({ type, one, rows }: ContentListProps) => {
                 {service && <ServiceCard {...row} service={service}>{renderActions(row, index)}</ServiceCard>}
                 {member && <MemberCard {...row} member={member} first={id === firstVisible}>{renderActions(row, index)}</MemberCard>}
                 {testimonial && (
-                  <QuoteCard name={title} detail={detail} {...testimonial} badges={!published && <Badge className="bg-gray-medium text-black">Caché du site</Badge>}>
+                  <QuoteCard
+                    name={title}
+                    detail={detail}
+                    {...testimonial}
+                    badges={published
+                      ? id === firstVisible && <Badge className="bg-orange text-petrol">En premier sur le site</Badge>
+                      : <Badge className="bg-gray-medium text-black">Caché du site</Badge>}
+                  >
                     {renderActions(row, index)}
                   </QuoteCard>
                 )}

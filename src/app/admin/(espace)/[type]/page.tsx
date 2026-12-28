@@ -9,12 +9,14 @@ import { Button } from '@/components/ui/Button';
 import type { FormationInfo } from '@/admin/ui/FormationCard';
 import { PresentationTabs } from '@/admin/ui/PresentationTabs';
 import { order } from '@/admin/ui/rise';
+import { TestimonialsSummary } from '@/admin/ui/TestimonialsSummary';
 import { remainingSeats } from '@/data/formations';
-import { describeAuthor } from '@/data/reviews';
+import { describeAuthor, REVIEW_PATH } from '@/data/reviews';
 import {
-  countQuotes, countRegistrations, listEntries, NO_REGISTRATIONS, type AdminEntry, type RegistrationCounts,
+  countQuotes, countRegistrations, countReviews, listEntries, NO_REGISTRATIONS, type AdminEntry, type RegistrationCounts,
 } from '@/server/admin';
 import { requireUser } from '@/server/auth';
+import { siteUrl } from '@/server/siteUrl';
 
 type Props = { params: Promise<{ type: string }> };
 
@@ -46,8 +48,10 @@ export default async function ContentPage({ params }: Props) {
   const { type } = await params;
   if (!isContentType(type)) notFound();
   const { label, intro, add, one, titleField, detailField, imageField } = SCHEMAS[type];
-  const [entries, registrations, quotes] = await Promise.all([
+  const isTestimonials = type === 'temoignages';
+  const [entries, registrations, quotes, reviews, reviewUrl] = await Promise.all([
     listEntries(type), type === 'formations' ? countRegistrations() : null, type === 'services' ? countQuotes() : null,
+    isTestimonials ? countReviews() : null, isTestimonials ? siteUrl(REVIEW_PATH) : '',
   ]);
   const rows = entries.map((entry) => ({
     id: entry.id,
@@ -79,9 +83,10 @@ export default async function ContentPage({ params }: Props) {
       title={label}
       intro={`${intro} Les flèches changent l’ordre sur le site.`}
       actions={<Button to={`/admin/${type}/nouveau`} size="lg"><Plus size={20} /> {add}</Button>}
-      stats={getListStats(type, entries, { formations: rows.flatMap(({ formation }) => formation ?? []), quotes: quotes?.total ?? 0, mostWanted: mostWanted?.title })}
+      stats={getListStats(type, entries, { formations: rows.flatMap(({ formation }) => formation ?? []), quotes: quotes?.total ?? 0, mostWanted: mostWanted?.title, unread: reviews?.nouveau ?? 0 })}
     >
       {(type === 'valeurs' || type === 'equipe') && <PresentationTabs active={type} />}
+      {isTestimonials && <TestimonialsSummary stars={entries.map(({ data }) => Number(data.stars))} reviewUrl={reviewUrl} />}
       {rows.length
         ? <ContentList type={type} one={one} rows={rows} />
         : <p style={order(5)} className="rise bg-white rounded-xl shadow-sm p-6">La liste est vide. Utilisez le bouton « {add} » pour commencer.</p>}

@@ -1,5 +1,5 @@
 import {
-  CalendarDays, Eye, EyeOff, FileText, GraduationCap, ImageOff, Layers, ListOrdered, Star, Trophy, UserCheck, UserPlus, Users, UserX,
+  CalendarDays, Eye, EyeOff, FileText, GraduationCap, ImageOff, Inbox, Layers, ListOrdered, Trophy, UserCheck, UserPlus, Users, UserX,
 } from 'lucide-react';
 import type { ContentType } from '@/data/types';
 import type { AdminEntry, RegistrationCounts } from '@/server/admin';
@@ -14,10 +14,12 @@ interface Extra {
   quotes: number;
   /** Service le plus cité dans ces demandes. */
   mostWanted?: string;
+  /** Avis reçus pas encore lus. */
+  unread: number;
 }
 
 /** Chiffres affichés en haut de la liste de chaque type de contenu. */
-export const getListStats = (type: ContentType, entries: AdminEntry[], { formations, quotes, mostWanted }: Extra): Stat[] => {
+export const getListStats = (type: ContentType, entries: AdminEntry[], { formations, quotes, mostWanted, unread }: Extra): Stat[] => {
   const visible = entries.filter(({ published }) => published).length;
   const base: Stat[] = [
     { label: 'Au total', value: entries.length, icon: Layers },
@@ -48,10 +50,10 @@ export const getListStats = (type: ContentType, entries: AdminEntry[], { formati
         { label: 'Demandes de devis', value: quotes, icon: FileText, to: '/admin/demandes' },
         { label: 'Le plus demandé', value: mostWanted ?? 'Pas encore de devis', icon: Trophy },
       ];
-    case 'temoignages': {
-      const average = entries.reduce((sum, { data }) => sum + Number(data.stars), 0) / (entries.length || 1);
-      return [...base, { label: 'Note moyenne', value: entries.length ? `${average.toFixed(1).replace('.', ',')} sur 5` : 'Aucune', icon: Star }];
-    }
+    case 'temoignages':
+      return [...base, {
+        label: 'Avis à lire', value: unread, icon: Inbox, alert: unread > 0, to: '/admin/avis', hint: unread ? 'À publier ou non' : 'Tout est à jour',
+      }];
   }
 };
 

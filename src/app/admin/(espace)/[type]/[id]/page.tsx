@@ -8,6 +8,7 @@ import { getEntryStats, getRegistrationStats } from '@/admin/contentStats';
 import { AdminPage } from '@/admin/ui/AdminPage';
 import { ContentForm } from '@/admin/ui/ContentForm';
 import { FormationTabs } from '@/admin/ui/FormationTabs';
+import { TestimonialForm } from '@/admin/ui/TestimonialForm';
 import { DeleteButton } from '@/admin/ui/DeleteButton';
 import { countRegistrations, findEntry, getGroups, listEntries, NO_REGISTRATIONS } from '@/server/admin';
 import { requireUser } from '@/server/auth';
@@ -28,6 +29,7 @@ export default async function EditPage({ params }: { params: Promise<{ type: str
   if (id && !entry) notFound();
   const counts = (id && registrations?.get(id)) || NO_REGISTRATIONS;
   const people = counts.total + counts.cancelled;
+  const form = { id, values: entry?.data ?? defaults ?? {}, published: entry?.published ?? true };
 
   return (
     <AdminPage
@@ -52,7 +54,9 @@ export default async function EditPage({ params }: { params: Promise<{ type: str
       )}
     >
       {isFormation && entry && <FormationTabs id={entry.id} slug={entry.slug} active="modifier" />}
-      <ContentForm type={type} id={id} groups={groups} values={entry?.data ?? defaults ?? {}} published={entry?.published ?? true} />
+      {type === 'temoignages'
+        ? <TestimonialForm {...form} />
+        : <ContentForm type={type} groups={groups} {...form} />}
     </AdminPage>
   );
 }

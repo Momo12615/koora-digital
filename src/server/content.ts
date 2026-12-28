@@ -33,7 +33,10 @@ export const getFormations = cache(async () => {
     ),
   ]);
   const taken = new Map(counts.map((row) => [row.id, row.taken]));
-  return formations.map((formation) => ({ ...formation, remaining: remainingSeats(formation, taken.get(formation.id)) }));
+  // Ces données arrivent dans le navigateur : le lien du groupe WhatsApp reste sur le serveur.
+  return formations.map((formation) => (
+    { ...formation, whatsappGroup: undefined, remaining: remainingSeats(formation, taken.get(formation.id)) }
+  ));
 });
 
 /** Formation d'un lien d'inscription : le lien marche même si elle est cachée du catalogue. */

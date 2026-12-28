@@ -1,12 +1,13 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { CircleCheck, MessageCircle, Send } from 'lucide-react';
+import { CircleCheck, MessageCircle, Send, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { describe, FieldShell } from '@/admin/ui/FieldShell';
 import { isEmail } from '@/admin/validate';
 import { Button } from '@/components/ui/Button';
 import { whatsappLink, withCountry } from '@/data/links';
+import type { RegistrationResult } from '@/data/requests';
 import { saveRegistration } from '@/server/saveRegistration';
 import { Honeypot } from './Honeypot';
 import { sendEmail } from './submitRequest';
@@ -42,6 +43,7 @@ export const RegistrationForm = ({ slug, title, whatsapp, closed }: Registration
   const [data, setData] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<'editing' | 'sending' | 'done'>('editing');
+  const [group, setGroup] = useState<string>();
   const sending = useRef(false);
 
   const change = ({ target: { name, value } }: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -62,13 +64,15 @@ export const RegistrationForm = ({ slug, title, whatsapp, closed }: Registration
 
     sending.current = true;
     setState('sending');
-    const result = await saveRegistration({ formation: slug, ...data }).catch(() => 'failed' as const);
-    if (result === 'closed') {
+    const { status, whatsappGroup } = await saveRegistration({ formation: slug, ...data })
+      .catch((): RegistrationResult => ({ status: 'failed' }));
+    if (status === 'closed') {
       toast.error('Il n\'y a plus de place, ou les inscriptions viennent de fermer.');
     } else {
       // L'email prévient l'équipe ; il sert aussi de secours si l'enregistrement a échoué.
       const email = sendEmail({ ...data, details: { Formation: title, Message: data.message } }, `Inscription : ${title}`).catch(() => false);
-      if (result === 'saved' || await email) {
+      if (status === 'saved' || await email) {
+        setGroup(whatsappGroup);
         setState('done');
         return;
       }
@@ -84,6 +88,19 @@ export const RegistrationForm = ({ slug, title, whatsapp, closed }: Registration
         <CircleCheck size={48} className="text-orange mx-auto mb-4" />
         <h2 className="text-2xl text-petrol mb-3">Votre inscription est reçue</h2>
         <p className="mb-6">Merci {data.name.trim()}. Notre équipe vous contactera pour confirmer votre place.</p>
+        {group && (
+          <div className="mb-4 p-5 rounded-xl bg-orange/15">
+            <p className="mb-4 text-petrol font-medium">Dernière étape : rejoignez le groupe WhatsApp de la formation pour recevoir les informations.</p>
+            <a
+              href={group}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 min-h-12 px-5 py-2 rounded-xl bg-orange text-petrol font-poppins font-semibold hover:bg-orange-light"
+            >
+              <Users size={20} className="shrink-0" /> Rejoindre le groupe WhatsApp
+            </a>
+          </div>
+        )}
         <a
           href={whatsappLink(whatsapp, `Bonjour, je viens de m'inscrire à la formation : ${title}`)}
           target="_blank"

@@ -12,7 +12,9 @@ interface BaseField {
 }
 
 export type Field = BaseField & (
-  | { kind: 'text' | 'textarea' | 'lines' | 'url' | 'phone' | 'email' | 'toggle' | 'image' | 'icon' | 'tone' | 'date' | 'number' }
+  | { kind: 'text' | 'textarea' | 'lines' | 'phone' | 'email' | 'toggle' | 'image' | 'icon' | 'tone' | 'date' | 'number' }
+  /** `host` : seul site accepté, par exemple « chat.whatsapp.com ». */
+  | { kind: 'url'; host?: string }
   | { kind: 'choice'; options: { value: string; label: string }[] }
   | { kind: 'suggest'; options: string[] }
 );
@@ -126,6 +128,13 @@ export const SCHEMAS: { [T in ContentType]: Schema<T> } = {
           { name: 'place', label: 'Lieu', kind: 'text', placeholder: 'Ex : Kipé, Conakry ou En ligne' },
           { name: 'seats', label: 'Nombre de places', kind: 'number', placeholder: 'Ex : 20', help: 'Quand toutes les places sont prises, les inscriptions se ferment toutes seules. Vide : pas de limite.' },
           { name: 'open', label: 'Inscriptions ouvertes', kind: 'toggle', help: 'Désactivez pour arrêter les inscriptions : le lien affichera « Inscriptions fermées ».' },
+        ],
+      },
+      {
+        title: 'Le groupe WhatsApp',
+        help: 'Après son inscription, la personne voit un bouton pour rejoindre ce groupe. Le lien n’est pas affiché ailleurs sur le site.',
+        fields: [
+          { name: 'whatsappGroup', label: 'Lien du groupe', kind: 'url', host: 'chat.whatsapp.com', placeholder: 'https://chat.whatsapp.com/…', help: 'Dans WhatsApp : ouvrez le groupe, puis « Inviter via un lien » et « Copier le lien ». Vide : pas de bouton.' },
         ],
       },
     ],

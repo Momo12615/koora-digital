@@ -29,6 +29,8 @@ export interface Formation {
   place: string;
   /** Nombre de places ; vide, sans limite. */
   seats: string;
+  /** Invitation au groupe WhatsApp des inscrits. Donnée seulement après l'inscription, jamais dans les pages du site. */
+  whatsappGroup?: string;
 }
 
 export type PortfolioTone = 'petrol' | 'orange' | 'blue' | 'yellow';
